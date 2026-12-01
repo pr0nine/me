@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: orang-volume-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce # Or ReadWriteMany depending on your storage backend
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 50Mi
