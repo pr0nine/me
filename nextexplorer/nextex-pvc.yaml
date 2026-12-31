@@ -1,0 +1,25 @@
+# Persistent storage for SQLite DB and app settings
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nextexplorer-config
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
+---
+# Persistent storage for search index and thumbnails/cache
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nextexplorer-cache
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi
